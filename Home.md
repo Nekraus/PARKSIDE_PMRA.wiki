@@ -40,7 +40,11 @@ The communication is activated by setting PB6 ON that put 5V on DS Line and PB7 
 
 ## Getting Battery Status
 
-The communication is activated by setting PB7 ON that put 5V on CS Line and PB6 OFF that let DS line floating.  
-The battery send a pulse train of 32 bits : 16bits for status and 16 bits for capacity.  
-
+The communication is activated by setting PB7 ON that put 5V on CS Line and PB6 OFF that let DS line floating.
+A timestamp is set when CS line is on for timeout detection.  
+Timer 2 is used and set to 1Mhz with interrupt on autoreloader.  
+Interruption is set on falling edge on PB8, on first falling edge timer2 autoreload is set 49999. Means 50ms.
+The timer is reset every time a falling edge is detected, this a way to be sure to get the begin of a msg.
+When 50 ms elapsed, the first falling edge is the first bit and timer is set to 1040 (1,04ms).
+After the bits are set either by falling edge or timer elapsed until 39 bits are read.
 
