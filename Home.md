@@ -23,13 +23,15 @@ msg for 2ah battery
 | -------------- | ------------- |
 | 0x4477 | good |
 | 0x22cf | ? |
-| 0x11c3 | ? |
+| 0x11c3 | low voltage |
 | 0x09f0 | ? |
-| 0x063c | error? |
+| 0x063c | error? very low voltage |
 | 0x6c55 | ? |
 | 0x6c00 | ? |
 | 0xfffe | timeout |  
 
+
+I fix a broken 8ah battery by charging via the 200ohm charger, first status was 0x063c then 0x11c" (with low battery msg on the lidl app) and finally 0x4477 status above 13,5V.
 timeout status is done in the firmware if no status can be read under 2,7s.
 
 
